@@ -1,0 +1,282 @@
+:root {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --glitch-red: #fb0000;
+}
+
+body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Courier New', Courier, monospace;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    overflow: hidden;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('/assets/img/bg-placeholder-glitch.png');
+    background-size: cover, cover, 400px;
+    z-index: 1;
+    opacity: 0.9;
+}
+
+.container {
+    position: relative;
+    text-align: center;
+    padding: 20px;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin: 0;
+    text-transform: uppercase;
+    line-height: 0.9;
+}
+
+.release-date {
+    margin-top: 30px;
+    font-size: 1.1rem;
+    color: var(--glitch-red);
+    font-weight: bold;
+    letter-spacing: 2px;
+    animation: pulse 4s infinite;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    font-weight: normal;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; text-shadow: 0 0 10px var(--glitch-red); }
+}
+
+.mail-terminal {
+    margin-top: 60px;
+    font-size: 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 16px 20px;
+    max-width: 500px;
+    width: 90%;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #aaa;
+    padding-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+.input-group p {
+    width: 100%;
+    margin: 0 0 8px 0;
+    text-align: left;
+}
+
+input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f92100;
+  font-family: 'Courier New', monospace;
+  caret-color: #f92100;
+  text-shadow: 0 0 6px rgba(255, 156, 0, 0.6);
+  width: 100%;
+}
+input:focus {
+  text-shadow:
+    0 0 8px rgba(255, 156, 0, 0.9),
+    0 0 16px rgba(255, 156, 0, 0.4);
+}
+
+input[type="email"] {
+    background: transparent;
+    border: none;
+    color: #f92100;
+    font-family: inherit;
+    outline: none;
+    padding-left: 10px;
+    flex: 1;
+    min-width: 150px;
+    max-width: 300px;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #aaa;
+    color: #fff;
+    cursor: pointer;
+    padding: 2px 10px;
+    font-family: inherit;
+    margin-right: 1px;
+    margin-left: auto;
+    white-space: nowrap;
+}
+button:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+#identityForm.hidden {
+    display: none;
+}
+
+#identityForm.hide-inputs input,
+#identityForm.hide-inputs button {
+    display: none;
+}
+#identityForm.hide-inputs .input-group {
+    border-bottom: 0 !important;
+}
+
+#identityFormCmd {
+    white-space: pre;
+}
+#identityFormCmd.response {
+    text-align: center;
+}
+
+footer {
+    position: absolute; bottom: 20px;
+    z-index: 2;
+}
+footer a, a:visited {
+    font-size: 0.6rem;
+    color: #111;
+    letter-spacing: 4px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+footer a:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #fff;
+}
+
+@media (max-width: 650px) {
+    h1 {
+        font-size: 2rem;
+        letter-spacing: -1px;
+        line-height: 1;
+    }
+
+    .release-date {
+        margin-top: 20px;
+        letter-spacing: 1.5px;
+    }
+
+    footer {
+        bottom: 12px;
+    }
+}
+
+.glitch {
+    position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.glitch::before {
+    color: var(--glitch-red);
+    z-index: -1;
+    clip-path: inset(0 0 55% 0);
+    animation: glitchTop 0.45s steps(2, end) infinite;
+}
+
+.glitch::after {
+    color: #00ffff;
+    z-index: -2;
+    clip-path: inset(45% 0 0 0);
+    animation: glitchBottom 0.45s steps(2, end) infinite;
+}
+
+@keyframes glitchTop {
+    0%   { transform: translate(0) skew(0deg); opacity: 0.9; }
+    15%  { transform: translate(-8px, -4px) skew(-6deg); }
+    30%  { transform: translate(10px, 2px) skew(6deg); }
+    45%  { transform: translate(-12px, 0) skew(-4deg); }
+    60%  { transform: translate(6px, -3px) skew(3deg); }
+    75%  { transform: translate(-4px, 4px) skew(-2deg); }
+    100% { transform: translate(0) skew(0deg); opacity: 0.9; }
+}
+
+@keyframes glitchBottom {
+    0%   { transform: translate(0) skew(0deg); opacity: 0.9; }
+    15%  { transform: translate(8px, 4px) skew(6deg); }
+    30%  { transform: translate(-10px, -2px) skew(-6deg); }
+    45%  { transform: translate(12px, 0) skew(4deg); }
+    60%  { transform: translate(-6px, 3px) skew(-3deg); }
+    75%  { transform: translate(4px, -4px) skew(2deg); }
+    100% { transform: translate(0) skew(0deg); opacity: 0.9; }
+}
+
+.scanline {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.1) 51%);
+    background-size: 100% 4px;
+    pointer-events: none; z-index: 3;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.3s;
+}
+
+.dots::after {
+    content: "";
+    display: inline-block;
+    width: 6em;
+    text-align: center;
+    animation: dots 1s steps(10, end) infinite;
+}
+
+@keyframes dots {
+    0%   { content: "----------"; }
+    10%  { content: "•---------"; }
+    20%  { content: "-•--------"; }
+    30%  { content: "--•-------"; }
+    40%  { content: "---•------"; }
+    50%  { content: "----•-----"; }
+    60%  { content: "-----•----"; }
+    70%  { content: "------•---"; }
+    80%  { content: "-------•--"; }
+    90%  { content: "--------•-"; }
+    100% { content: "---------•"; }
+}
