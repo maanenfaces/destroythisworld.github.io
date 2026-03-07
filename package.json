@@ -17,7 +17,7 @@
   "license": "ISC",
   "devDependencies": {
     "cssnano-cli": "^1.0.5",
-    "javascript-obfuscator": "^5.1.0"
+    "javascript-obfuscator": "^5.3.0"
   },
   "dependencies": {
     "acorn": "^8.15.0",
